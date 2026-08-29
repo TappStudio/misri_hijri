@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.5
+## 0.1.6
 
 - Update Package description.
 - `format()` now zero-pads the `dd` and `mm` tokens to two digits (e.g.

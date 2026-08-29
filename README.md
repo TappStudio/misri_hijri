@@ -27,17 +27,18 @@ void main() {
   // Pick an engine with a single parameter.
   final today = Hijri.now(type: HijriCalendarType.ummAlQura);
   print(today.format('DDDD, dd MMMM yyyy'));
+  // e.g. Saturday, 16 Rabi' Al-Awwal 1448   (depends on today's date)
 
   // Convert from Gregorian.
   final d = Hijri.fromDate(
     DateTime(2025, 3, 20),
     type: HijriCalendarType.misri,
   );
-  print('${d.year}-${d.month}-${d.day}');
+  print('${d.year}-${d.month}-${d.day}'); // 1446-9-21
 
   // Build from a Hijri date, then go back to Gregorian.
   final eid = Hijri.fromHijri(1446, 10, 1, type: HijriCalendarType.ummAlQura);
-  print(eid.toDateTime());
+  print(eid.toDateTime()); // 2025-03-30 00:00:00.000
 }
 ```
 
@@ -45,7 +46,10 @@ Or use an engine directly when you always know which calendar you need:
 
 ```dart
 final m = MisriHijriCalendar.fromDate(DateTime(2025, 3, 20));
+print(m.format('DDDD, dd MMMM yyyy')); // Thursday, 21 Ramazanul Moazzam 1446
+
 final u = UmmAlQuraCalendar.fromHijri(1446, 9, 1);
+print(u.format('DDDD, dd MMMM yyyy')); // Saturday, 01 Ramadan 1446
 ```
 
 ## The shared interface
@@ -58,7 +62,9 @@ void printDate(HijriCalendarBase date) {
 }
 
 printDate(MisriHijriCalendar.now());
+// e.g. Saturday, 17 Rabiul Awwal 1448        (depends on today's date)
 printDate(UmmAlQuraCalendar.now());
+// e.g. Saturday, 16 Rabi' Al-Awwal 1448      (depends on today's date)
 ```
 
 `HijriCalendarBase` gives you the same surface for **both** engines:

@@ -1,8 +1,8 @@
 name: misri_hijri
 description: >
   Hijri calendar dates for Dart/Flutter with a choice of calculation
-  system — Misri or Umm al-Qura.
-version: 0.1.5
+  system: Misri or Umm al-Qura.
+version: 0.1.6
 homepage: https://github.com/TappStudio/misri_hijri
 repository: https://github.com/TappStudio/misri_hijri
 issue_tracker: https://github.com/TappStudio/misri_hijri/issues

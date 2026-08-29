@@ -11,11 +11,13 @@
 ///
 /// final date = Hijri.now(type: HijriCalendarType.misri);
 /// print(date.format('DDDD, dd MMMM yyyy'));
+/// // e.g. Saturday, 17 Rabiul Awwal 1448   (depends on today's date)
 ///
 /// final other = Hijri.fromDate(
 ///   DateTime(2025, 3, 20),
 ///   type: HijriCalendarType.ummAlQura,
 /// );
+/// print(other.format('DDDD, dd MMMM yyyy')); // Thursday, 20 Ramadan 1446
 /// ```
 ///
 /// Or import [MisriHijriCalendar] / [UmmAlQuraCalendar] directly if you
