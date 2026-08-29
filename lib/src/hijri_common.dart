@@ -134,9 +134,9 @@ abstract class HijriCalendarBase implements Comparable<HijriCalendarBase> {
   /// in this engine.
   bool isValid();
 
-  /// Formats this date using [pattern]. Supported tokens: `dd`/`d`,
-  /// `MMMM`/`MM`/`mm`/`m`, `yyyy`/`yy`, `DDDD` (full weekday name), `DD`
-  /// (short weekday name).
+  /// Formats this date using [pattern]. Supported tokens: `dd` (zero-padded
+  /// day) / `d` (day), `mm` (zero-padded month) / `m` (month), `MMMM`/`MM`,
+  /// `yyyy`/`yy`, `DDDD` (full weekday name), `DD` (short weekday name).
   String format(String pattern);
 
   /// Formats an arbitrary Hijri ([year], [month], [day]) triple using

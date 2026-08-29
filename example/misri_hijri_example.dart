@@ -30,14 +30,14 @@ void main() {
   );
   print('\n2025-03-20 in Umm al-Qura: ${onDate.format('yyyy-mm-dd')} '
       '(${onDate.monthName})');
-  // 2025-03-20 in Umm al-Qura: 1446-9-20 (Ramadan)
+  // 2025-03-20 in Umm al-Qura: 1446-09-20 (Ramadan)
   print('  back to Gregorian: ${onDate.toDateTime()}');
   //   back to Gregorian: 2025-03-20 00:00:00.000
 
   // --- Build from explicit Hijri Y/M/D -----------------------------------
   final eid = Hijri.fromHijri(1446, 10, 1, type: HijriCalendarType.ummAlQura);
   print('\n1 Shawwal 1446 falls on ${eid.format('DDDD, dd MMMM yyyy')}');
-  // 1 Shawwal 1446 falls on Sunday, 1 Shawwal 1446
+  // 1 Shawwal 1446 falls on Sunday, 01 Shawwal 1446
   print('  days in that month: ${eid.daysInMonth}');
   //   days in that month: 30
 
@@ -58,7 +58,7 @@ void main() {
     locale: 'ar',
   );
   print('\nArabic locale: ${ar.format('dd MMMM yyyy')}');
-  // Arabic locale: ١ رمضان ١٤٤٦
+  // Arabic locale: ٠١ رمضان ١٤٤٦
 
   // --- The whole HijriCalendarBase surface is identical either way -------
   void report(HijriCalendarBase date) {

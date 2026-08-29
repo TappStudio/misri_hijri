@@ -389,10 +389,16 @@ class UmmAlQuraCalendar implements HijriCalendarBase {
   static final RegExp _formatTokenRegex =
       RegExp(r'DDDD|DD|MMMM|MM|yyyy|yy|mm|m|dd|d');
 
-  String _digits(int n) {
+  String _digits(int n, {int width = 0}) {
+    final western = n.toString().padLeft(width, '0');
     final d = _activeLocale.digits;
-    if (d == null) return n.toString();
-    return DigitsConverter.convert(n, d);
+    if (d == null) return western;
+    final buffer = StringBuffer();
+    for (final rune in western.runes) {
+      final char = String.fromCharCode(rune);
+      buffer.write(char == '-' ? '-' : d[int.parse(char)]);
+    }
+    return buffer.toString();
   }
 
   /// Formats an arbitrary Hijri ([year], [month], [day]) triple using
@@ -402,8 +408,6 @@ class UmmAlQuraCalendar implements HijriCalendarBase {
   String formatDate(int year, int month, int day, String pattern) {
     final loc = _activeLocale;
     final wd = hijriToGregorian(year, month, day).weekday;
-    final dayString = _digits(day);
-    final monthString = _digits(month);
     final yearString = _digits(year);
 
     return pattern.replaceAllMapped(_formatTokenRegex, (Match match) {
@@ -423,11 +427,13 @@ class UmmAlQuraCalendar implements HijriCalendarBase {
               ? yearString.substring(yearString.length - 2)
               : yearString;
         case 'mm':
+          return _digits(month, width: 2);
         case 'm':
-          return monthString;
+          return _digits(month);
         case 'dd':
+          return _digits(day, width: 2);
         case 'd':
-          return dayString;
+          return _digits(day);
         default:
           return match.group(0)!;
       }

@@ -15,7 +15,7 @@ and CLI tools.
 
 ```yaml
 dependencies:
-  misri_hijri: ^0.1.1
+  misri_hijri: ^0.1.2
 ```
 
 ## Quick start
@@ -154,8 +154,10 @@ beats `DD` and `yyyy` beats `yy`.
 
 | Token | Meaning | Example (`1446-09-05`, en) |
 | --- | --- | --- |
-| `d`, `dd` | Day of month (not zero-padded) | `5` |
-| `m`, `mm` | Month number (not zero-padded) | `9` |
+| `d` | Day of month (not zero-padded) | `5` |
+| `dd` | Day of month (zero-padded to 2 digits) | `05` |
+| `m` | Month number (not zero-padded) | `9` |
+| `mm` | Month number (zero-padded to 2 digits) | `09` |
 | `MM` | Short month name | `Ram` |
 | `MMMM` | Long month name | `Ramadan` |
 | `yy` | Last two digits of the year | `46` |
@@ -165,8 +167,9 @@ beats `DD` and `yyyy` beats `yy`.
 
 ```dart
 final d = UmmAlQuraCalendar.fromHijri(1446, 9, 5);
-d.format('yyyy/mm/dd');            // 1446/9/5
-d.format('DDDD, dd MMMM yyyy');    // Wednesday, 5 Ramadan 1446
+d.format('yyyy/mm/dd');            // 1446/09/05
+d.format('yyyy/m/d');              // 1446/9/5
+d.format('DDDD, dd MMMM yyyy');    // Wednesday, 05 Ramadan 1446
 ```
 
 > **Note:** replacement is a single pass over the pattern, so literal text
@@ -180,7 +183,7 @@ Built-in: `en` and `ar` for both engines, plus `tr` for Umm al-Qura.
 ```dart
 UmmAlQuraCalendar.setLocal('ar'); // global default for new instances
 final d = UmmAlQuraCalendar.fromHijri(1446, 9, 1, locale: 'ar');
-d.format('dd MMMM yyyy'); // ١ رمضان ١٤٤٦  (Arabic-Indic digits)
+d.format('dd MMMM yyyy'); // ٠١ رمضان ١٤٤٦  (Arabic-Indic digits, zero-padded)
 
 UmmAlQuraCalendar.addLocale('fr', HijriLocale(
   longMonths: {1: 'Mouharram', /* ... */},

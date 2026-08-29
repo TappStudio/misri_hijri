@@ -28,7 +28,12 @@ void _checkSharedApi(HijriCalendarBase d) {
   expect(monthDays[d.day], equals(d.weekdayName));
 
   // Formatting.
-  expect(d.format('yyyy-mm-dd'), equals('${d.year}-${d.month}-${d.day}'));
+  expect(d.format('yyyy-m-d'), equals('${d.year}-${d.month}-${d.day}'));
+  expect(
+    d.format('yyyy-mm-dd'),
+    equals('${d.year}-${d.month.toString().padLeft(2, '0')}-'
+        '${d.day.toString().padLeft(2, '0')}'),
+  );
   expect(d.toFormat('yyyy-mm-dd'), equals(d.format('yyyy-mm-dd')));
   expect(
     d.formatDate(d.year, d.month, d.day, 'DDDD dd MMMM yyyy'),
