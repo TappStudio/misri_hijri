@@ -91,7 +91,8 @@ anchors 1 Muharram 1 AH to 16 July 622 CE. Other tabular converters use the
 set 2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29, which can differ by a day or
 two — compare against one that uses the same rule.
 
-### Gregorian → Misri
+<details>
+<summary><strong>Gregorian → Misri</strong></summary>
 
 | Gregorian | Misri Hijri |
 | --- | --- |
@@ -101,7 +102,10 @@ two — compare against one that uses the same rule.
 | Fri 6 June 2025 | 10 Zilhijjatil Haram 1446 AH |
 | Mon 5 November 2040 | 1 Zilqadatil Haram 1462 AH |
 
-### Misri → Gregorian
+</details>
+
+<details>
+<summary><strong>Misri → Gregorian</strong></summary>
 
 | Misri Hijri | Gregorian |
 | --- | --- |
@@ -111,7 +115,10 @@ two — compare against one that uses the same rule.
 | 1 Rabiul Awwal 1447 AH | Sun 24 August 2025 |
 | 1 Moharramul Haram 1460 AH | Fri 5 February 2038 |
 
-### Gregorian → Umm al-Qura
+</details>
+
+<details>
+<summary><strong>Gregorian → Umm al-Qura</strong></summary>
 
 | Gregorian | Umm al-Qura Hijri |
 | --- | --- |
@@ -121,7 +128,10 @@ two — compare against one that uses the same rule.
 | Sat 1 March 2025 | 1 Ramadan 1446 AH |
 | Wed 30 September 2065 | 29 Jumada Al-Akhirah 1488 AH |
 
-### Umm al-Qura → Gregorian
+</details>
+
+<details>
+<summary><strong>Umm al-Qura → Gregorian</strong></summary>
 
 | Umm al-Qura Hijri | Gregorian |
 | --- | --- |
@@ -130,6 +140,8 @@ two — compare against one that uses the same rule.
 | 1 Ramadan 1446 AH | Sat 1 March 2025 |
 | 1 Shawwal 1446 AH | Sun 30 March 2025 |
 | 29 Dhu Al-Hijjah 1500 AH | Mon 15 November 2077 |
+
+</details>
 
 The first and last Umm al-Qura rows are the limits of the bundled lookup
 table (1 Muharram 1356 AH – 29 Dhu al-Hijja 1500 AH). Dates outside it
