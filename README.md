@@ -1,21 +1,21 @@
 # misri_hijri
 
-Hijri (Islamic) calendar dates for Dart and Flutter, with a choice of
-calculation system behind **one shared API**:
+Hijri (Islamic) calendar dates for Dart and Flutter. Pick a calculation
+system; use it through **one shared API**.
 
 | Engine | Type | How it works | Range |
 | --- | --- | --- | --- |
-| `MisriHijriCalendar` | `HijriCalendarType.misri` | Fixed **tabular** (arithmetical) calendar: a 30-year cycle with a deterministic leap-year pattern. No lookup table, no moon-sighting. | Any year, past or future |
-| `UmmAlQuraCalendar` | `HijriCalendarType.ummAlQura` | Saudi Arabia's **official** calendar, backed by an astronomical month-start lookup table. Supports manual regional adjustments. | ~1356–1500 AH (14 Mar 1937 – 16 Nov 2077 CE) |
+| `MisriHijriCalendar` | `HijriCalendarType.misri` | Fixed **tabular** calendar: a 30-year cycle with a set leap-year pattern. No lookup table, no moon-sighting. | Any year |
+| `UmmAlQuraCalendar` | `HijriCalendarType.ummAlQura` | Saudi Arabia's **official** calendar, backed by an astronomical lookup table. Supports regional adjustments. | ~1356–1500 AH (14 Mar 1937 – 16 Nov 2077 CE) |
 
-Pure Dart — no Flutter dependency, so it works in Flutter apps, server-side
-Dart, and CLI tools alike.
+Pure Dart, no Flutter dependency: works in Flutter apps, server-side Dart,
+and CLI tools.
 
 ## Install
 
 ```yaml
 dependencies:
-  misri_hijri: ^0.1.0
+  misri_hijri: ^0.1.1
 ```
 
 ## Quick start
@@ -35,9 +35,9 @@ void main() {
   );
   print('${d.year}-${d.month}-${d.day}');
 
-  // Build from an explicit Hijri date and go back to Gregorian.
+  // Build from a Hijri date, then go back to Gregorian.
   final eid = Hijri.fromHijri(1446, 10, 1, type: HijriCalendarType.ummAlQura);
-  print(eid.toDateTime()); // DateTime
+  print(eid.toDateTime());
 }
 ```
 
@@ -50,8 +50,7 @@ final u = UmmAlQuraCalendar.fromHijri(1446, 9, 1);
 
 ## The shared interface
 
-Both engines implement `HijriCalendarBase`, so application code can accept
-either one:
+Both engines implement `HijriCalendarBase`, so your code can take either one:
 
 ```dart
 void printDate(HijriCalendarBase date) {
@@ -62,37 +61,35 @@ printDate(MisriHijriCalendar.now());
 printDate(UmmAlQuraCalendar.now());
 ```
 
-`HijriCalendarBase` exposes the same surface for **both** engines:
+`HijriCalendarBase` gives you the same surface for **both** engines:
 
 - `year`, `month`, `day`, `weekday`, `daysInMonth`, `isLeapYear`
 - `monthName`, `monthNameShort`, `weekdayName`, `weekdayNameShort`
 - `toDateTime()` — the Gregorian equivalent
-- `hijriToGregorian(year, month, day)` — convert an arbitrary Hijri date
+- `hijriToGregorian(year, month, day)` — convert any Hijri date
 - `getDaysInMonth(year, month)`, `lengthOfYear({year})`
 - `getMonthDays(month, year)` — day-of-month → weekday-name map
 - `toList()` → `[year, month, day]`, `isoFormat` → `yyyy-mm-dd`, `isValid()`
 - `format(pattern)` / `formatDate(year, month, day, pattern)` / `toFormat`
-  / `fullDate()` — see below
+  / `fullDate()` — see [Formatting](#formatting)
 - `addDays(int)`, `addMonths(int)` — return a new instance of the same
-  engine; `addMonths` clamps the day to the destination month's length
-- `isBefore`, `isAfter`, `isAtSameMomentAs`, `compareTo` — chronological
-  comparison that works **across** engine types (compared via `toDateTime`)
+  engine; `addMonths` clamps the day to the target month's length
+- `isBefore`, `isAfter`, `isAtSameMomentAs`, `compareTo` — compare
+  chronologically, even **across** engine types (via `toDateTime`)
 
-The engine classes add only their constructors (`now`, `yesterday`,
-`tomorrow`, `fromDate`, `fromHijri`) and, for `UmmAlQuraCalendar`,
-`setAdjustments` for regional moon-sighting corrections.
+Each engine adds only its constructors (`now`, `yesterday`, `tomorrow`,
+`fromDate`, `fromHijri`), plus `setAdjustments` on `UmmAlQuraCalendar`.
 
 ## Worked examples
 
-Reference conversions produced by this package, for checking against an
-external source. Weekdays are included so you can confirm the exact day.
+Conversions produced by this package, for checking against another source.
+Weekdays are included so you can confirm the exact day.
 
-**Note on the Misri engine:** its 30-year cycle treats years
+**Misri leap years:** the 30-year cycle treats years
 **2, 5, 8, 10, 13, 16, 19, 21, 24, 27, 29** (year mod 30) as leap, and
-anchors 1 Muharram 1 AH to 16 July 622 CE. Some "tabular / arithmetical
-Hijri" converters use the leap set 2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29
-instead, which can shift a result by a day or two — compare against a
-converter that uses the same rule.
+anchors 1 Muharram 1 AH to 16 July 622 CE. Other tabular converters use the
+set 2, 5, 7, 10, 13, 16, 18, 21, 24, 26, 29, which can differ by a day or
+two — compare against one that uses the same rule.
 
 ### Gregorian → Misri
 
@@ -134,14 +131,14 @@ converter that uses the same rule.
 | 1 Shawwal 1446 AH | Sun 30 March 2025 |
 | 29 Dhu Al-Hijjah 1500 AH | Mon 15 November 2077 |
 
-The first and last Umm al-Qura rows are the boundaries of the bundled
-lookup table (1 Muharram 1356 AH – 29 Dhu al-Hijja 1500 AH); dates outside
-that range throw an `ArgumentError`.
+The first and last Umm al-Qura rows are the limits of the bundled lookup
+table (1 Muharram 1356 AH – 29 Dhu al-Hijja 1500 AH). Dates outside it
+throw an `ArgumentError`.
 
 ## Formatting
 
-`format(pattern)` replaces these tokens (longest match wins, so `DDDD`
-beats `DD` and `yyyy` beats `yy`):
+`format(pattern)` replaces these tokens. Longest match wins, so `DDDD`
+beats `DD` and `yyyy` beats `yy`.
 
 | Token | Meaning | Example (`1446-09-05`, en) |
 | --- | --- | --- |
@@ -160,9 +157,9 @@ d.format('yyyy/mm/dd');            // 1446/9/5
 d.format('DDDD, dd MMMM yyyy');    // Wednesday, 5 Ramadan 1446
 ```
 
-> **Note:** replacement is a single pass over the *pattern*. Literal text
-> that contains `d`, `m`, or `y` will also be substituted, so keep patterns
-> to separators like `/`, `-`, `,`, spaces, and the tokens above.
+> **Note:** replacement is a single pass over the pattern, so literal text
+> containing `d`, `m`, or `y` is also substituted. Stick to the tokens
+> above and separators like `/`, `-`, `,`, and spaces.
 
 ## Locales
 
@@ -181,16 +178,16 @@ UmmAlQuraCalendar.addLocale('fr', HijriLocale(
 ));
 ```
 
-Each instance carries its own locale, so changing the global default does
-not affect instances that are already created.
+Each instance keeps its own locale, so changing the global default does not
+affect instances that already exist.
 
-Weekday name maps use Dart's `DateTime.weekday` convention:
+Weekday maps follow Dart's `DateTime.weekday` convention:
 `1 = Monday … 6 = Saturday, 7 = Sunday`.
 
 ## Umm al-Qura adjustments
 
 Regional moon-sighting can shift a month's start by a day. Override
-specific month-start indices (same index convention as the internal table,
+specific month-start indices (same convention as the internal table,
 `hijriYearMonthIndex + 16260`):
 
 ```dart
@@ -198,18 +195,10 @@ final cal = UmmAlQuraCalendar.now();
 cal.setAdjustments({/* index: mcjdn */});
 ```
 
-## Accuracy caveat
-
-Two entries in the bundled Umm al-Qura lookup table
-(`lib/src/hijri_array.dart`) carry inherited comments claiming a manual
-"correction" to the standard table. They are flagged inline. If you rely on
-this package for far-future dates, verify those entries against an
-authoritative Umm al-Qura source.
-
 ## Attribution
 
-The Umm al-Qura lookup table and JDN conversion approach are derived from
-the [`hijri`](https://pub.dev/packages/hijri) package (BSD-2-Clause,
+The Umm al-Qura lookup table and JDN conversion approach come from the
+[`hijri`](https://pub.dev/packages/hijri) package (BSD-2-Clause,
 Copyright 2018 AHMED ALJOAID). See [`NOTICE`](NOTICE) for details.
 
 ## License

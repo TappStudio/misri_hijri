@@ -23,11 +23,10 @@
 /// Hijri month `i + 16260` (year-month count from a fixed origin) — see
 /// `_getNewMoonMJDNIndex` in umm_al_qura_calendar.dart.
 ///
-/// NOTE: two entries below (flagged inline) carry justification comments
-/// claiming a manual "correction" to the standard table. That's unusual
-/// for a generated lookup table — verify both against an authoritative
-/// Umm al-Qura source before relying on this in production; see this
-/// package's README for details.
+/// NOTE: two entries below (flagged inline) differ by one day from the
+/// `hijri` package's table. Both were checked against the Umm al-Qura
+/// implementation of the AlAdhan API, which agrees with the values here,
+/// not with `hijri`. See this package's README for details.
 library;
 
 // ===========================================================================
@@ -1359,10 +1358,9 @@ const List<int> ummAlQuraDateArray = [
   60558,
   60588,
   60618,
-  60647, // FLAGGED: source contained a comment claiming this was
-         // "corrected from 60648" — this annotation pattern is unusual for
-         // a generated lookup table. Verify against an authoritative
-         // Umm al-Qura source before trusting this entry.
+  60647, // = 1 Jumada al-Akhirah 1446 AH (2 Dec 2024). The `hijri`
+         // package has 60648 here (3 Dec 2024); the AlAdhan API's
+         // Umm al-Qura calendar agrees with 60647.
   60677,
   60707,
   60736,
@@ -1834,10 +1832,9 @@ const List<int> ummAlQuraDateArray = [
   74497,
   74526,
   74556,
-  74585, // FLAGGED: source contained a comment claiming this was
-         // "corrected from 74586" — same unusual annotation pattern as
-         // the entry above. Verify against an authoritative Umm al-Qura
-         // source before trusting this entry.
+  74585, // = 1 Shawwal 1485 AH (30 Jan 2063). The `hijri` package has
+         // 74586 here (31 Jan 2063); the AlAdhan API's Umm al-Qura
+         // calendar agrees with 74585.
   74615,
   74645,
   74675,
