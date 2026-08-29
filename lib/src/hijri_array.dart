@@ -10,8 +10,8 @@
 ///     <engine>WeekdayNames<Locale>        long weekday names, keys 1..7
 ///     <engine>WeekdayNamesShort<Locale>   short weekday names, keys 1..7
 ///
-/// where `<engine>` is `misri` or `ummAlQura` and `<Locale>` is `En`,
-/// `Ar`, or `Tr`. Weekday keys follow Dart's `DateTime.weekday`
+/// where `<engine>` is `misri` or `ummAlQura` and `<Locale>` is `En` or
+/// `Ar`. Weekday keys follow Dart's `DateTime.weekday`
 /// convention: 1 = Monday .. 6 = Saturday, 7 = Sunday.
 ///
 /// Adapted from the `hijri` package (BSD-2-Clause) — see this package's
@@ -93,36 +93,6 @@ const Map<int, String> ummAlQuraMonthNamesShortAr = {
   12: 'الجة'
 };
 
-const Map<int, String> ummAlQuraMonthNamesTr = {
-  1: 'MUHARREM',
-  2: 'SAFER',
-  3: 'REBİÜLEVVEL',
-  4: 'REBİÜLAHİR',
-  5: 'CEMAZİYELEVVEL',
-  6: 'CEMAZİYELAHİR',
-  7: 'RECEP',
-  8: 'ŞABAN',
-  9: 'RAMAZAN',
-  10: 'ŞEVVAL',
-  11: 'ZİLKADE',
-  12: 'ZİLHİCCE'
-};
-
-const Map<int, String> ummAlQuraMonthNamesShortTr = {
-  1: 'MUHRM',
-  2: 'SAFER',
-  3: 'REBİ1',
-  4: 'REBİ2',
-  5: 'CEMAZ1',
-  6: 'CEMAZ2',
-  7: 'RECEP',
-  8: 'ŞABAN',
-  9: 'RAMZAN',
-  10: 'ŞEVVAL',
-  11: 'ZİLKD',
-  12: 'ZİLHİC'
-};
-
 const Map<int, String> ummAlQuraWeekdayNamesEn = {
   1: 'Monday',
   2: 'Tuesday',
@@ -161,26 +131,6 @@ const Map<int, String> ummAlQuraWeekdayNamesShortAr = {
   5: 'جمعة',
   6: 'سبت',
   7: 'أحد'
-};
-
-const Map<int, String> ummAlQuraWeekdayNamesTr = {
-  1: 'Pazartesi',
-  2: 'Salı',
-  3: 'Çarşamba',
-  4: 'Perşembe',
-  5: 'Cuma',
-  6: 'Cumartesi',
-  7: 'Pazar'
-};
-
-const Map<int, String> ummAlQuraWeekdayNamesShortTr = {
-  1: 'Pazartesi',
-  2: 'Salı',
-  3: 'Çarşamba',
-  4: 'Perşembe',
-  5: 'Cuma',
-  6: 'Cumartesi',
-  7: 'Pazar'
 };
 
 // ===========================================================================

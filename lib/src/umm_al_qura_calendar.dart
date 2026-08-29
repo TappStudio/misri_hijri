@@ -8,7 +8,7 @@
 /// http://www.staff.science.uu.nl/~gent0113/islam/ummalqura.htm.
 ///
 /// Requires `hijri_array.dart` to supply [ummAlQuraDateArray] and the
-/// built-in `en`/`ar`/`tr` name maps (`ummAlQuraMonthNames*` /
+/// built-in `en`/`ar` name maps (`ummAlQuraMonthNames*` /
 /// `ummAlQuraWeekdayNames*`).
 library;
 
@@ -45,17 +45,9 @@ class UmmAlQuraCalendar implements HijriCalendarBase {
     defaultFormat: 'yyyy/mm/dd',
   );
 
-  static const HijriLocale _trLocale = HijriLocale(
-    longMonths: ummAlQuraMonthNamesTr,
-    shortMonths: ummAlQuraMonthNamesShortTr,
-    days: ummAlQuraWeekdayNamesTr,
-    shortDays: ummAlQuraWeekdayNamesShortTr,
-  );
-
   static final Map<String, HijriLocale> _local = <String, HijriLocale>{
     'en': _enLocale,
     'ar': _arLocale,
-    'tr': _trLocale,
   };
 
   /// The locale code used when a [UmmAlQuraCalendar] is constructed

@@ -178,7 +178,7 @@ d.format('DDDD, dd MMMM yyyy');    // Wednesday, 05 Ramadan 1446
 
 ## Locales
 
-Built-in: `en` and `ar` for both engines, plus `tr` for Umm al-Qura.
+Built-in: `en` and `ar` for both engines.
 
 ```dart
 UmmAlQuraCalendar.setLocal('ar'); // global default for new instances

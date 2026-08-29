@@ -80,8 +80,8 @@ void main() {
     });
 
     test('preserves the instance locale', () {
-      final tr = UmmAlQuraCalendar.fromHijri(1446, 1, 1, locale: 'tr');
-      expect(tr.addDays(3).locale, equals('tr'));
+      final ar = UmmAlQuraCalendar.fromHijri(1446, 1, 1, locale: 'ar');
+      expect(ar.addDays(3).locale, equals('ar'));
     });
   });
 

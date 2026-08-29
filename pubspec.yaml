@@ -3,7 +3,7 @@ description: >
   Hijri calendar dates for Dart/Flutter with a choice of calculation
   system — Misri (fixed tabular, 30-year cycle) or Umm al-Qura (Saudi
   official, astronomical lookup table) — behind one shared API.
-version: 0.1.2
+version: 0.1.4
 homepage: https://github.com/TappStudio/misri_hijri
 repository: https://github.com/TappStudio/misri_hijri
 issue_tracker: https://github.com/TappStudio/misri_hijri/issues

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.2
+## 0.1.4
 
 - `format()` now zero-pads the `dd` and `mm` tokens to two digits (e.g.
   `05`, `09`); use `d` and `m` for the non-padded values. Padding respects
