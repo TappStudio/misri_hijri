@@ -15,7 +15,7 @@ and CLI tools.
 
 ```yaml
 dependencies:
-  misri_hijri: ^0.1.2
+  misri_hijri: ^0.1.7
 ```
 
 ## Quick start
