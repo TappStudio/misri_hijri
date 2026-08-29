@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.1.4
+## 0.1.5
 
+- Update Package description.
 - `format()` now zero-pads the `dd` and `mm` tokens to two digits (e.g.
   `05`, `09`); use `d` and `m` for the non-padded values. Padding respects
   the active locale's digits (e.g. `٠١` in Arabic).
