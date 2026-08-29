@@ -1,0 +1,28 @@
+name: misri_hijri
+description: >
+  Hijri calendar dates for Dart/Flutter with a choice of calculation
+  system — Misri (fixed tabular, 30-year cycle) or Umm al-Qura (Saudi
+  official, astronomical lookup table) — behind one shared API.
+version: 0.1.0
+homepage: https://github.com/TappStudio/misri_hijri
+repository: https://github.com/TappStudio/misri_hijri
+issue_tracker: https://github.com/TappStudio/misri_hijri/issues
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+# This package has no Flutter widget dependencies — it's pure Dart, so it
+# works in Flutter apps, server-side Dart, and CLI tools alike. Don't add
+# a `flutter:` dependency unless you later add Flutter-specific widgets.
+dependencies:
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.24.0
+
+topics:
+  - hijri
+  - islamic-calendar
+  - calendar
+  - date
+  - internationalization

@@ -1,0 +1,10 @@
+name: misri_hijri_example
+description: Runnable examples for the misri_hijri package.
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  misri_hijri:
+    path: ../
